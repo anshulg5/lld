@@ -60,13 +60,13 @@ public class GameManager {
             gameStatus = GameStatus.DRAW;
     }
 
-    public void undo() throws InvalidMoveException {
+    public void undoMove() throws InvalidMoveException {
         if (currGameState.getPrevGameState() == null)
             throw new InvalidMoveException("no previous move present");
         currGameState = currGameState.getPrevGameState();
     }
 
-    public void redo() throws InvalidMoveException {
+    public void redoMove() throws InvalidMoveException {
         if (currGameState.getNextGameState() == null)
             throw new InvalidMoveException("no next move present");
         currGameState = currGameState.getNextGameState();
@@ -76,5 +76,9 @@ public class GameManager {
     // TODO: avoid returing ref to curGameState, should return copy (or dto)
     public GameState getGameState() {
         return currGameState;
+    }
+
+    public void endGame() {
+        this.gameStatus = GameStatus.END;
     }
 }

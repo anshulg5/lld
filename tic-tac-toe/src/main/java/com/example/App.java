@@ -27,11 +27,13 @@ public class App {
                         gameManager.playNextMove(cell);
                         break;
                     case "2":
-                        gameManager.redo();
+                        gameManager.redoMove();
                         break;
                     case "3":
-                        gameManager.undo();
+                        gameManager.undoMove();
                         break;
+                    case "4":
+                        gameManager.endGame();
                     default:
                         break;
                 }
