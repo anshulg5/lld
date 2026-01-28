@@ -16,7 +16,7 @@ public class App {
         Player player1 = new Player(1, CellMarker.X);
         Player player2 = new Player(2, CellMarker.O);
         StateDisplay display = new ConsoleStateDisplay();
-        GameManager gameManager = new GameManager(3, List.of(player1, player2), new SimpleWinStrategy(), display);
+        GameManager gameManager = new GameManager(3, List.of(player1, player2), new SimpleWinStrategy());
 
         while (gameManager.getGameStatus() == GameStatus.IN_PROGRESS) {
             String input = prompt();
@@ -38,7 +38,7 @@ public class App {
             } catch (Exception e) {
                 e.printStackTrace();
             }
-            gameManager.showState();
+            display.display(gameManager.getGameState());
         }
 
         System.out.println("Game status: " + gameManager.getGameStatus());

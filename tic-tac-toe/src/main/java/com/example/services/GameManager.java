@@ -9,7 +9,6 @@ import com.example.models.GameBoard;
 import com.example.models.GameState;
 import com.example.models.Player;
 import com.example.strategies.WinStrategy;
-import com.example.views.StateDisplay;
 
 public class GameManager {
     private GameState currGameState;
@@ -19,7 +18,6 @@ public class GameManager {
 
     private GameStatus gameStatus;
     private final WinStrategy winStrategy;
-    private final StateDisplay display;
     private Player winner;
 
     public Player getWinner() {
@@ -30,12 +28,11 @@ public class GameManager {
         return gameStatus;
     }
 
-    public GameManager(int boardSize, List<Player> players, WinStrategy winStrategy, StateDisplay display) {
+    public GameManager(int boardSize, List<Player> players, WinStrategy winStrategy) {
         // TODO: shape for players not set
         this.currGameState = new GameState(new GameBoard(boardSize), players);
         this.winStrategy = winStrategy;
         this.gameStatus = GameStatus.IN_PROGRESS;
-        this.display = display;
     }
 
     public void playNextMove(Cell cell) throws InvalidMoveException {
@@ -75,8 +72,9 @@ public class GameManager {
         currGameState = currGameState.getNextGameState();
     }
 
-    public void showState() {
-        display.display(currGameState);
+    // TODO: should we return dto for currGameState?
+    // TODO: avoid returing ref to curGameState, should return copy (or dto)
+    public GameState getGameState() {
+        return currGameState;
     }
-
 }
