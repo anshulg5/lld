@@ -2,7 +2,6 @@ package com.example.services;
 
 import java.util.List;
 
-import com.example.StateDisplay;
 import com.example.constants.GameStatus;
 import com.example.exceptions.InvalidMoveException;
 import com.example.models.Cell;
@@ -10,6 +9,7 @@ import com.example.models.GameBoard;
 import com.example.models.GameState;
 import com.example.models.Player;
 import com.example.strategies.WinStrategy;
+import com.example.views.StateDisplay;
 
 public class GameManager {
     private GameState currGameState;

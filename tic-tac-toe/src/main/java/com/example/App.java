@@ -8,6 +8,8 @@ import com.example.models.Cell;
 import com.example.models.Player;
 import com.example.services.GameManager;
 import com.example.strategies.SimpleWinStrategy;
+import com.example.views.ConsoleStateDisplay;
+import com.example.views.StateDisplay;
 
 public class App {
     public static void main(String[] args) {

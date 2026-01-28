@@ -1,4 +1,4 @@
-package com.example;
+package com.example.views;
 
 import java.util.List;
 
