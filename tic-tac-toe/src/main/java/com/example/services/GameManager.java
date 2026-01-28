@@ -1,0 +1,82 @@
+package com.example.services;
+
+import java.util.List;
+
+import com.example.StateDisplay;
+import com.example.constants.GameStatus;
+import com.example.exceptions.InvalidMoveException;
+import com.example.models.Cell;
+import com.example.models.GameBoard;
+import com.example.models.GameState;
+import com.example.models.Player;
+import com.example.strategies.WinStrategy;
+
+public class GameManager {
+    private GameState currGameState;
+    // private final GameBoard gameBoard;
+    // private final List<Player> players;
+    // private int currPlayerIdx;
+
+    private GameStatus gameStatus;
+    private final WinStrategy winStrategy;
+    private final StateDisplay display;
+    private Player winner;
+
+    public Player getWinner() {
+        return winner;
+    }
+
+    public GameStatus getGameStatus() {
+        return gameStatus;
+    }
+
+    public GameManager(int boardSize, List<Player> players, WinStrategy winStrategy, StateDisplay display) {
+        // TODO: shape for players not set
+        this.currGameState = new GameState(new GameBoard(boardSize), players);
+        this.winStrategy = winStrategy;
+        this.gameStatus = GameStatus.IN_PROGRESS;
+        this.display = display;
+    }
+
+    public void playNextMove(Cell cell) throws InvalidMoveException {
+        GameBoard gameBoard = currGameState.getGameBoard().createCopy();
+        // List.copyOf creating unmodifiable list. The only motive to store players in
+        // gamestate
+        // was if players differed across gamestates. But can't change list if it's
+        // unmodifiable
+        List<Player> players = List.copyOf(currGameState.getPlayers());
+        // players.remove(0); // not supported
+        int currPlayerIdx = currGameState.getNextPlayerIdx();
+        gameBoard.setCell(cell, players.get(currPlayerIdx));
+
+        int nextPlayerIdx = (currPlayerIdx + 1) % players.size();
+        currGameState = new GameState(gameBoard, players, nextPlayerIdx, currGameState);
+
+        updateGameStatus(currGameState, currPlayerIdx);
+    }
+
+    private void updateGameStatus(GameState gameState, int currPlayerIdx) {
+        if (winStrategy.checkWin(gameState)) {
+            gameStatus = GameStatus.WIN;
+            winner = gameState.getPlayers().get(currPlayerIdx);
+        } else if (gameState.getGameBoard().allCellsSet())
+            gameStatus = GameStatus.DRAW;
+    }
+
+    public void undo() throws InvalidMoveException {
+        if (currGameState.getPrevGameState() == null)
+            throw new InvalidMoveException("no previous move present");
+        currGameState = currGameState.getPrevGameState();
+    }
+
+    public void redo() throws InvalidMoveException {
+        if (currGameState.getNextGameState() == null)
+            throw new InvalidMoveException("no next move present");
+        currGameState = currGameState.getNextGameState();
+    }
+
+    public void showState() {
+        display.display(currGameState);
+    }
+
+}
