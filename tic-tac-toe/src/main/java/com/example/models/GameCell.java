@@ -4,7 +4,7 @@ import com.example.constants.CellMarker;
 
 public class GameCell extends Cell {
 
-    private Player player;
+    private CellMarker marker = CellMarker.EMPTY;
 
     public GameCell(int row, int col) {
         super(row, col);
@@ -12,23 +12,23 @@ public class GameCell extends Cell {
 
     public GameCell(GameCell other) {
         super(other.getRow(), other.getCol());
-        this.player = other.player;
+        this.marker = other.marker;
     }
 
     public boolean isOccupied() {
-        return this.player != null;
+        return this.marker != CellMarker.EMPTY;
     }
 
-    public void setPlayer(Player player) {
-        this.player = player;
+    public void setMarker(CellMarker marker) {
+        this.marker = marker;
     }
 
     public void reset() {
-        this.player = null;
+        this.marker = CellMarker.EMPTY;
     }
 
     public CellMarker getMarker() {
-        return player == null ? CellMarker.EMPTY : player.getMarker();
+        return this.marker;
     }
 
 }

@@ -38,13 +38,12 @@ public class GameManager {
     public void playNextMove(Cell cell) throws InvalidMoveException {
         GameBoard gameBoard = currGameState.getGameBoard().createCopy();
         // List.copyOf creating unmodifiable list. The only motive to store players in
-        // gamestate
-        // was if players differed across gamestates. But can't change list if it's
-        // unmodifiable
+        // gamestate was if players differed across gamestates.
+        // But can't change list if it's unmodifiable
         List<Player> players = List.copyOf(currGameState.getPlayers());
         // players.remove(0); // not supported
         int currPlayerIdx = currGameState.getNextPlayerIdx();
-        gameBoard.setCell(cell, players.get(currPlayerIdx));
+        gameBoard.setCell(cell, players.get(currPlayerIdx).getMarker());
 
         int nextPlayerIdx = (currPlayerIdx + 1) % players.size();
         currGameState = new GameState(gameBoard, players, nextPlayerIdx, currGameState);

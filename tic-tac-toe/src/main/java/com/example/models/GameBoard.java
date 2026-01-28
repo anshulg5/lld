@@ -25,7 +25,7 @@ public class GameBoard {
         }
     }
 
-    public void setCell(Cell cell, Player player) throws InvalidMoveException {
+    public void setCell(Cell cell, CellMarker marker) throws InvalidMoveException {
         if (isInvalidCell(cell))
             throw new InvalidMoveException("cell out of bounds");
         int row = cell.getRow();
@@ -35,7 +35,7 @@ public class GameBoard {
 
         if (targetCell.isOccupied())
             throw new InvalidMoveException("cell already occupied");
-        targetCell.setPlayer(player);
+        targetCell.setMarker(marker);
     }
 
     private boolean isInvalidCell(Cell cell) {
