@@ -8,7 +8,7 @@ public enum CellMarker {
 
     private final String symbol;
 
-    CellMarker(String string) {
+    private CellMarker(String string) {
         this.symbol = string;
     }
 
